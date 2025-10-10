@@ -228,7 +228,7 @@ export type EnrichedPlace = {
     placeId: string;
     name: string;
     address: string;
-    openingHours: {
+    openingHours?: {
         openNow?: boolean;
         weekdayDescriptions?: string[];
         periods?: Array<{
