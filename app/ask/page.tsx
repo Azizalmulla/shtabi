@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { LocationPromptPopup } from "../components/location-popup";
 import { ChatHeader } from "../components/chat-header";
 import { ChatMessages } from "../components/chat-messages";
@@ -21,25 +22,27 @@ export default function AskPage() {
   } = useChat(origin);
 
   return (
-    <main className="page chatPage">
-      <div className="chatContainer">
-        <ChatHeader origin={origin} onUseMyLocation={() => useMyLocation(false)} />
-        
-        <ChatMessages
-          messages={messages}
-          loading={loading}
-          loadingHistory={loadingHistory}
-          pendingAutoUser={pendingAutoUser}
-          currentQuery={currentQuery}
-        />
-        {/* Cards are rendered in server-composed message.content; do not synthesize on client */}
-      </div>
+    <Suspense fallback={<main className="page chatPage" />}> 
+      <main className="page chatPage">
+        <div className="chatContainer">
+          <ChatHeader origin={origin} onUseMyLocation={() => useMyLocation(false)} />
+          
+          <ChatMessages
+            messages={messages}
+            loading={loading}
+            loadingHistory={loadingHistory}
+            pendingAutoUser={pendingAutoUser}
+            currentQuery={currentQuery}
+          />
+          {/* Cards are rendered in server-composed message.content; do not synthesize on client */}
+        </div>
 
-      <ChatInput
-        input={input}
-        setInput={setInput}
-        onSubmit={handleSubmit}
-      />
-    </main>
+        <ChatInput
+          input={input}
+          setInput={setInput}
+          onSubmit={handleSubmit}
+        />
+      </main>
+    </Suspense>
   );
 }
