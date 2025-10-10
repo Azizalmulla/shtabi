@@ -10,7 +10,7 @@ import { useChat } from "../hooks/use-chat";
 
 export const dynamic = 'force-dynamic';
 
-export default function AskPage() {
+function AskContent() {
   const { origin, useMyLocation } = useLocation();
   const {
     messages,
@@ -24,27 +24,33 @@ export default function AskPage() {
   } = useChat(origin);
 
   return (
-    <Suspense fallback={<main className="page chatPage" />}> 
-      <main className="page chatPage">
-        <div className="chatContainer">
-          <ChatHeader origin={origin} onUseMyLocation={() => useMyLocation(false)} />
-          
-          <ChatMessages
-            messages={messages}
-            loading={loading}
-            loadingHistory={loadingHistory}
-            pendingAutoUser={pendingAutoUser}
-            currentQuery={currentQuery}
-          />
-          {/* Cards are rendered in server-composed message.content; do not synthesize on client */}
-        </div>
-
-        <ChatInput
-          input={input}
-          setInput={setInput}
-          onSubmit={handleSubmit}
+    <main className="page chatPage">
+      <div className="chatContainer">
+        <ChatHeader origin={origin} onUseMyLocation={() => useMyLocation(false)} />
+        
+        <ChatMessages
+          messages={messages}
+          loading={loading}
+          loadingHistory={loadingHistory}
+          pendingAutoUser={pendingAutoUser}
+          currentQuery={currentQuery}
         />
-      </main>
+        {/* Cards are rendered in server-composed message.content; do not synthesize on client */}
+      </div>
+
+      <ChatInput
+        input={input}
+        setInput={setInput}
+        onSubmit={handleSubmit}
+      />
+    </main>
+  );
+}
+
+export default function AskPage() {
+  return (
+    <Suspense fallback={<main className="page chatPage" />}> 
+      <AskContent />
     </Suspense>
   );
 }
