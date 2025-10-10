@@ -72,7 +72,7 @@ function testQueryClassification() {
     ];
 
     console.log('✅ SHOULD BE CLASSIFIED AS GREETING/CHITCHAT (go to simple chat):');
-    console.log('=' * 60);
+    console.log('='.repeat(60));
     
     let greetingChitchatCorrect = 0;
     for (const query of shouldBeGreetingChitchat) {
@@ -87,7 +87,7 @@ function testQueryClassification() {
     }
 
     console.log('\n❌ SHOULD GO TO INTENT EXTRACTION (NOT greeting/chitchat):');
-    console.log('=' * 60);
+    console.log('='.repeat(60));
     
     let intentExtractionCorrect = 0;
     for (const query of shouldGoToIntentExtraction) {
@@ -108,7 +108,7 @@ function testQueryClassification() {
     const totalTests = totalGreetingChitchat + totalIntentExtraction;
 
     console.log('\n📊 SUMMARY:');
-    console.log('=' * 60);
+    console.log('='.repeat(60));
     console.log(`Greeting/Chitchat Tests: ${greetingChitchatCorrect}/${totalGreetingChitchat} correct`);
     console.log(`Intent Extraction Tests: ${intentExtractionCorrect}/${totalIntentExtraction} correct`);
     console.log(`Overall: ${totalCorrect}/${totalTests} correct (${((totalCorrect/totalTests)*100).toFixed(1)}%)`);
