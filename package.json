@@ -1,0 +1,38 @@
+{
+  "name": "shtabi",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@langchain/community": "^0.3.56",
+    "@langchain/core": "^0.3.76",
+    "@langchain/langgraph": "^0.4.9",
+    "@langchain/openai": "^0.6.12",
+    "@langchain/tavily": "^0.1.5",
+    "@supabase/supabase-js": "^2.57.4",
+    "@types/luxon": "^3.7.1",
+    "langchain": "^0.3.34",
+    "luxon": "^3.7.2",
+    "next": "14.2.5",
+    "openai": "^5.12.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
+    "tavily": "^1.0.2",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "typescript": "5.5.4"
+  }
+}
