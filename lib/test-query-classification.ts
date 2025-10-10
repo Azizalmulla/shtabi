@@ -121,7 +121,7 @@ function testQueryClassification() {
 
     // Test the specific problematic case
     console.log('\n🎯 SPECIFIC TEST - Original Problem Case:');
-    console.log('=' * 60);
+    console.log('='.repeat(60));
     const originalQuery = "Is there any cool fun events going to happen in Kuwait?";
     const isGreeting = greetingPattern.test(originalQuery.trim());
     const isChitchat = chitchatPattern.test(originalQuery.trim());
