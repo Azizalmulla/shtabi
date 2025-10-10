@@ -9,7 +9,6 @@ import { useLocation } from "../hooks/use-location";
 import { useChat } from "../hooks/use-chat";
 
 export const dynamic = 'force-dynamic';
-export const revalidate = 0;
 
 export default function AskPage() {
   const { origin, useMyLocation } = useLocation();
